@@ -1,6 +1,7 @@
 version: 2
 updates:
-  - package-ecosystem: "npm"
+  # Container-Images in docker-compose.yml
+  - package-ecosystem: "docker-compose"
     directory: "/"
     schedule:
       interval: "daily"
@@ -8,26 +9,18 @@ updates:
     pull-request-branch-name:
       separator: "/"
 
-  - package-ecosystem: "pip"
-    directory: "/"
+  # "/" umfasst .github/workflows; die Vorlagen für die Komponenten-Repositories
+  # liegen außerhalb davon und müssen eigens genannt werden.
+  - package-ecosystem: "github-actions"
+    directories:
+      - "/"
+      - "/.github/workflow-templates"
     schedule:
       interval: "daily"
     open-pull-requests-limit: 5
     pull-request-branch-name:
       separator: "/"
-
-  - package-ecosystem: "docker"
-    directory: "/"
-    schedule:
-      interval: "daily"
-    open-pull-requests-limit: 5
-    pull-request-branch-name:
-      separator: "/"
-
-  - package-ecosystem: "composer"
-    directory: "/"
-    schedule:
-      interval: "daily"
-    open-pull-requests-limit: 5
-    pull-request-branch-name:
-      separator: "/"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
